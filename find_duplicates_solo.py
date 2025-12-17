@@ -8,30 +8,27 @@ from tempfile import TemporaryDirectory
 def list_files(path: str) -> list[str]:
     """
     Recursively lists all file paths in the specified directory.
-
-    Args:
-        path (str): The root directory to search for files.
-
-    Returns:
-        list[str]: A list of file paths found in the directory and its subdirectories.
     """
-    # Run "pytest find_duplicates_solo.py -k list_files" to test your implementation
-    raise NotImplementedError()
+    result: list[str] = []
+    for root, _, files in os.walk(path):
+        for name in files:
+            result.append(os.path.join(root, name))
+    return result
 
 
 def hash_file(file_path: str) -> str:
     """
     Computes the SHA-1 hash of the entire file.
-
-    Args:
-        file_path (str): The path to the file.
-
-    Returns:
-        str: The hexadecimal SHA-1 hash of the file.
     """
-    # Run "pytest find_duplicates_solo.py -k hash_file" to test your implementation
-    raise NotImplementedError()
-
+    h = hashlib.sha1()
+    with open(file_path, "rb") as f:
+        while True:
+            chunk = f.read(1024 * 1024)  # 1MB chunks
+            if not chunk:
+                break
+            h.update(chunk)
+    return h.hexdigest()
+    
 
 def group_files_by_full_hash(file_paths: list[str]) -> list[list[str]]:
     """
